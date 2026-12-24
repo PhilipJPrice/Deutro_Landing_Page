@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deutro | Store operations, handled for you</title>
+  <meta name="description" content="Spend less time managing your business. More time growing it.">
+  <meta name="theme-color" content="#081F5C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a href="/" aria-label="Deutro home">
+      <img class="logo" src="/Crest_Sprout_Logo.svg" alt="">
+    </a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">DEUTRO</h1>
+      <p>Spend less time managing your business. More time growing it.</p>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <h2 id="services-title">We run your whole operation.</h2>
+      <p class="lead">We streamline your operations, integrate your software, and automate repetitive work so your business runs more efficiently.</p>
+
+      <%
+        const services = [
+          { label: '3D', icon: 'box' },
+          { label: 'Social', icon: 'message-square-text' },
+          { label: 'CRM', icon: 'square-user-round' },
+          { label: 'Bookkeeping', icon: 'notebook-tabs' },
+          { label: 'Web', icon: 'globe' },
+          { label: 'SEO', icon: 'search' },
+          { label: 'Automation', icon: 'cog' }
+        ];
+      %>
+      <ul class="service-list" role="list" aria-label="Our services">
+        <% services.forEach(service => { %>
+          <li>
+            <span class="icon" style="--icon: url('/icons/<%= service.icon %>.svg')" aria-hidden="true"></span>
+            <span class="service-label"><%= service.label %></span>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="report" aria-labelledby="report-title">
+      <h2 id="report-title">Every month, one report.</h2>
+      <p>Clear monthly breakdown of analytics and next steps — <br>delivered on the first of every month.</p>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Schedule a Consultation</h2>
+      <div class="form-container">
+        <script type="text/javascript" src="https://form.jotform.com/jsform/263567757194170"></script>
+      </div>
+      <p class="form-consent">By submitting, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-home" href="/">
+      <img class="logo" src="/Crest_Sprout_Logo.svg" alt="">
+      <span>deutro.com</span>
+    </a>
+    <div class="legal">
+      <p>&copy; <%= new Date().getFullYear() %> Deutro</p>
+      <nav aria-label="Legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
