@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 await mkdir('public/images', { recursive: true });
 
 const make = (w, h, name) =>
-  sharp('assets/utah_mountains.png')
+  sharp('assets/utah_mountains2.png')
     .resize(w, h)
     .webp({ quality: 75 })
     .toFile(`public/images/${name}.webp`);
