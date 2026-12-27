@@ -43,3 +43,6 @@ Thumbs.db
 *.swp
 *.swo
 
+# Sanity CMS
+studio/dist/
+studio/.sanity/

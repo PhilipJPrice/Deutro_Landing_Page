@@ -17,6 +17,9 @@ app.use(express.static('public'));
 // Set EJS as the template engine
 app.set('view engine', 'ejs');
 
+// CMS Blog
+app.use(require('./blog'));
+
 // Index
 app.get('/', (req, res) => {
     res.render('index', { title: 'Deutro - Home Page' });

@@ -11,6 +11,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@portabletext/to-html": "^6.0.0",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "serve-favicon": "^2.5.1",

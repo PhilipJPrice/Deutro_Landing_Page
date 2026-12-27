@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head', { title: 'Blog', description: 'Practical advice on operations, automation and growth.', path: '/blog' }) %></head>
+<body>
+  <%- include('partials/topbar') %>
+  <main id="main" tabindex="-1">
+    <section class="report"><h1>Blog</h1></section>
+    <ul class="post-grid">
+      <% posts.forEach(post => { %>
+        <li>
+          <% if (post.image) { %>
+            <img src="<%= img(post.image, 640, 360) %>" width="640" height="360" alt="" loading="lazy">
+          <% } %>
+          <h2><a href="/blog/<%= post.slug %>"><%= post.title %></a></h2>
+          <p><%= post.excerpt %></p>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
