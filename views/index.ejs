@@ -12,13 +12,7 @@
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <a href="/" aria-label="Deutro home">
-      <img class="logo" src="/Crest_Sprout_Logo.svg" alt="">
-    </a>
-  </header>
+  <%- include('partials/topbar') %>
 
   <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
@@ -28,7 +22,7 @@
             sizes="100vw" width="1200" height="1600">
           <img class="hero-bg" src="/images/hero-1600.webp"
             srcset="/images/hero-1024.webp 1024w, /images/hero-1600.webp 1600w, /images/hero-1920.webp 1920w, /images/hero-2560.webp 2560w"
-            sizes="100vw" width="1600" height="900" alt="Utah Mountains" fetchpriority="high">
+            sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
         </picture>
       <h1 id="hero-title">DEUTRO</h1>
       <p>Spend less time managing your business. More time growing it.</p>
@@ -74,18 +68,6 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="footer-home" href="/">
-      <img class="logo" src="/Crest_Sprout_Logo.svg" alt="">
-      <span>deutro.com</span>
-    </a>
-    <div class="legal">
-      <p>&copy; <%= new Date().getFullYear() %> Deutro</p>
-      <nav aria-label="Legal">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-      </nav>
-    </div>
-  </footer>
+  <%- include('partials/footer') %>
 </body>
 </html>
