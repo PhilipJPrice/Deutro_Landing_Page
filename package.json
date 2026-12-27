@@ -1,6 +1,7 @@
 {
   "name": "deutro_smb_ops_landing_page",
   "version": "1.0.0",
+  "engines": { "node": "22.x" },
   "type": "commonjs",
   "description": "",
   "main": "index.js",
