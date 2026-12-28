@@ -276,3 +276,23 @@ a:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
   padding: 0 var(--page-pad) 3rem;
 }
 .pagination a { padding: 0.5rem 0; font-weight: 600; }
+
+/* Topbar navigation */
+.site-header {
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.site-header .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.site-header .nav-link:hover { border-bottom-color: var(--gold); }
