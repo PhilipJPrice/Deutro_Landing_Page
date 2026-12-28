@@ -4,15 +4,20 @@
   <%- include('partials/head', { title: post.title, description: post.excerpt, path: '/blog/' + post.slug.current }) %>
   <script type="application/ld+json"><%- JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting',
-    headline: post.title, datePublished: post.publishedAt, dateModified: post._updatedAt
+      headline: post.title, 
+      author: post.author ? { '@type': post.author === 'Deutro Team' ? 'Organization' : 'Person', name: post.author } : undefined,
+      datePublished: post.publishedAt,
+      dateModified: post._updatedAt
   }).replace(/</g, '\\u003c') %></script>
 </head>
 <body>
   <%- include('partials/topbar') %>
   <main id="main" class="legal-page" tabindex="-1">
     <article>
-      <h1><%= post.title %></h1>
-      <p><time datetime="<%= post.publishedAt %>"><%= new Date(post.publishedAt).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'America/Denver' }) %></time></p>
+        <h1><%= post.title %></h1>
+        <p><% if (post.author) { %>By <%= post.author %> · <% } %>
+            <time datetime="<%= post.publishedAt %>"><%= new Date(post.publishedAt).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'America/Denver' }) %></time>
+        </p>
       <% if (post.image) { %>
         <img src="<%= img(post.image, 1200, 675) %>" width="1200" height="675" alt="<%= post.image.alt || '' %>">
       <% } %>

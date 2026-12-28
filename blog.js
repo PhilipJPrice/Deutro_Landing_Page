@@ -28,7 +28,7 @@ const wrap = fn => (req, res, next) =>
 
 router.get('/blog', wrap(async (req, res) => {
   const posts = await client.fetch(`*[_type == "post" && publishedAt <= now()]
-    | order(publishedAt desc){title, "slug": slug.current, excerpt, publishedAt, image}`);
+    | order(publishedAt desc){title, "slug": slug.current, excerpt, publishedAt, image, author}`);
   res.render('blog', { posts, img });
 }));
 
