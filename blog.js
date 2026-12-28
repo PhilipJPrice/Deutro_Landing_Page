@@ -27,9 +27,22 @@ const wrap = fn => (req, res, next) =>
   loadSanity().then(() => fn(req, res)).catch(next);
 
 router.get('/blog', wrap(async (req, res) => {
-  const posts = await client.fetch(`*[_type == "post" && publishedAt <= now()]
-    | order(publishedAt desc){title, "slug": slug.current, excerpt, publishedAt, image, author}`);
-  res.render('blog', { posts, img });
+  const perPage = 9;
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const start = (page - 1) * perPage;
+  const filter = '_type == "post" && publishedAt <= now()';
+
+  const { posts, total } = await client.fetch(`{
+    "posts": *[${filter}] | order(publishedAt desc)[${start}...${start + perPage}]{
+      title, "slug": slug.current, excerpt, publishedAt, image, author
+    },
+    "total": count(*[${filter}])
+  }`);
+
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  if (page > totalPages) return res.status(404).send('Page not found');
+
+  res.render('blog', { posts, img, page, totalPages });
 }));
 
 router.get('/blog/:slug', wrap(async (req, res) => {

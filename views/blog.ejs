@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><%- include('partials/head', { title: 'Blog', description: 'Practical advice on operations, automation and growth.', path: '/blog' }) %></head>
+<head><%- include('partials/head', { title: 'Blog', description: 'Practical advice on operations, automation and growth.', path: page > 1 ? '/blog?page=' + page : '/blog' }) %></head>
 <body>
   <%- include('partials/topbar') %>
   <main id="main" tabindex="-1">
@@ -16,6 +16,17 @@
         </li>
       <% }) %>
     </ul>
+    <% if (totalPages > 1) { %>
+        <nav class="pagination" aria-label="Blog pages">
+            <% if (page > 1) { %>
+                <a href="<%= page === 2 ? '/blog' : '/blog?page=' + (page - 1) %>">Newer posts</a>
+            <% } %>
+            <span>Page <%= page %> of <%= totalPages %></span>
+            <% if (page < totalPages) { %>
+                <a href="/blog?page=<%= page + 1 %>">Older posts</a>
+            <% } %>
+        </nav>
+    <% } %>
   </main>
   <%- include('partials/footer') %>
 </body>
